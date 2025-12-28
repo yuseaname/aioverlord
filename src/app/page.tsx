@@ -1,65 +1,184 @@
-import Image from "next/image";
+import Image from 'next/image';
+import Link from 'next/link';
+import type { Metadata } from 'next';
+import { Button } from '@/components/ui/Button';
+import { Card } from '@/components/ui/Card';
+import { SectionHeading } from '@/components/ui/SectionHeading';
+import { Badge } from '@/components/ui/Badge';
+import { MotionFade } from '@/components/MotionFade';
+import { JsonLd } from '@/components/JsonLd';
+import { organizationJsonLd, websiteJsonLd } from '@/lib/seo';
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '@/lib/constants';
 
-export default function Home() {
+export const metadata: Metadata = {
+  title: 'Home',
+  description: SITE_DESCRIPTION,
+  alternates: { canonical: SITE_URL },
+  openGraph: {
+    title: `${SITE_NAME} - Story Mode Beta`,
+    description: SITE_DESCRIPTION,
+    url: SITE_URL,
+    images: ['/og-default.svg'],
+  },
+};
+
+export default function HomePage() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+    <div className="space-y-20">
+      <JsonLd data={organizationJsonLd()} />
+      <JsonLd data={websiteJsonLd()} />
+
+      <section className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
+        <MotionFade>
+          <Badge tone="accent">Story Mode Beta</Badge>
+          <h1 className="mt-4 text-4xl font-semibold text-white md:text-5xl">
+            Step Into the Digital Forest and build the life you actually want.
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="mt-4 text-base text-[var(--muted)]">
+            You are the Wanderer. Your phone is the guide. This is a game-like story where AI confusion
+            turns into clarity, systems thinking, and small wins that compound.
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+            <Button href="/play">Step Into the Digital Forest</Button>
+            <Button variant="secondary" href="/paths">
+              I&apos;m Just Looking Around
+            </Button>
+          </div>
+          <div className="mt-6 flex flex-wrap gap-2 text-xs uppercase tracking-[0.2em] text-[var(--muted)]">
+            <span>Story-driven learning</span>
+            <span>*</span>
+            <span>No paywalls</span>
+            <span>*</span>
+            <span>Guest mode by default</span>
+          </div>
+        </MotionFade>
+        <MotionFade delay={0.1}>
+          <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-black/40 p-6">
             <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+              src="/images/hero-forest.svg"
+              alt="Cinematic forest illustration"
+              width={800}
+              height={600}
+              className="h-auto w-full rounded-2xl"
+              priority
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+            <div className="mt-4 rounded-2xl border border-white/10 bg-black/50 p-4 text-sm text-[var(--muted)]">
+              The forest adapts to you. Choose a path, earn badges, and unlock the Overlord gate when
+              you&apos;re ready.
+            </div>
+          </div>
+        </MotionFade>
+      </section>
+
+      <section className="space-y-8">
+        <SectionHeading
+          eyebrow="How the Forest Works"
+          title="Small wins, cinematic momentum."
+          subtitle="We guide you through chapters, tools, and paths with zero gatekeeping."
+        />
+        <div className="grid gap-6 md:grid-cols-3">
+          {[
+            {
+              title: 'Choose a Path',
+              copy: 'Pick a skill tree. Every choice nudges your future recommendations.',
+            },
+            {
+              title: 'Unlock Chapters',
+              copy: 'Progress through Story Mode. Every chapter is a micro-lesson.',
+            },
+            {
+              title: 'Earn Badges',
+              copy: 'Collect cosmetic badges that track your momentum, not your perfection.',
+            },
+          ].map((item) => (
+            <Card key={item.title} title={item.title}>
+              {item.copy}
+            </Card>
+          ))}
         </div>
-      </main>
+      </section>
+
+      <section className="space-y-8">
+        <SectionHeading
+          eyebrow="Choose Your First Path"
+          title="Five ways to escape the 9-5."
+          subtitle="Every path is a tiny career map. Pick one now and you can still change later."
+          actions={<Button variant="ghost" href="/paths">View all paths</Button>}
+        />
+        <div className="grid gap-6 md:grid-cols-3">
+          {[
+            { title: 'Web Builder', slug: 'web-builder' },
+            { title: 'SEO Explorer', slug: 'seo-explorer' },
+            { title: 'Automation Tinkerer', slug: 'automation-tinkerer' },
+          ].map((path) => (
+            <Link
+              key={path.slug}
+              href={`/paths/${path.slug}`}
+              className="rounded-2xl border border-white/10 bg-black/40 p-5 transition hover:-translate-y-1 hover:border-white/30"
+            >
+              <h3 className="text-lg font-semibold text-white">{path.title}</h3>
+              <p className="mt-2 text-sm text-[var(--muted)]">
+                A focused roadmap built for fast momentum.
+              </p>
+              <span className="mt-4 inline-flex text-xs uppercase tracking-[0.2em] text-[var(--accent)]">
+                Choose path
+              </span>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <section className="space-y-8">
+        <SectionHeading
+          eyebrow="Story Mode"
+          title="The Clearing"
+          subtitle="The phone speaks. The forest answers. You're not behind anymore."
+        />
+        <div className="grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
+          <div className="rounded-3xl border border-white/10 bg-black/40 p-6 text-sm text-[var(--muted)]">
+            <p>
+              Story Mode is a guided narrative where every chapter ties to a practical skill. No
+              penalties. No grind. Just purposeful progress.
+            </p>
+            <p className="mt-4">
+              You choose between Architect (light) and Explorer (recluse) nudges - both lead to the
+              Overlord gate.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Button variant="secondary" href="/play">
+                Start Chapter 0
+              </Button>
+              <Button variant="ghost" href="/how-to-play">
+                How it works
+              </Button>
+            </div>
+          </div>
+          <div className="rounded-3xl border border-white/10 bg-black/40 p-6">
+            <h3 className="text-lg font-semibold text-white">Latest from the Journal</h3>
+            <ul className="mt-4 space-y-4 text-sm text-[var(--muted)]">
+              <li>
+                <Link href="/blog/forest-of-clarity" className="text-white hover:text-[var(--accent)]">
+                  The Forest of Clarity: Why most AI plans stall
+                </Link>
+              </li>
+              <li>
+                <Link href="/blog/cta-as-quest" className="text-white hover:text-[var(--accent)]">
+                  CTA as Quest: turning buttons into story beats
+                </Link>
+              </li>
+              <li>
+                <Link href="/blog/search-as-map" className="text-white hover:text-[var(--accent)]">
+                  Search as a Map: SEO that feels like exploration
+                </Link>
+              </li>
+            </ul>
+            <Button className="mt-5" variant="ghost" href="/blog">
+              Read the full journal
+            </Button>
+          </div>
+        </div>
+      </section>
+      {/* Ad slot placeholder: footer leaderboards would go here in the future. */}
     </div>
   );
 }

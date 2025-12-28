@@ -1,0 +1,8 @@
+import { SITE_URL } from '@/lib/constants';
+
+export async function GET() {
+  const body = `User-agent: *\nAllow: /\nSitemap: ${SITE_URL}/sitemap.xml\n`;
+  return new Response(body, {
+    headers: { 'Content-Type': 'text/plain' },
+  });
+}

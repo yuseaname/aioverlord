@@ -1,0 +1,25 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0a0f0b" />
+      <stop offset="60%" stop-color="#0f1912" />
+      <stop offset="100%" stop-color="#121d16" />
+    </linearGradient>
+    <radialGradient id="glow" cx="0.2" cy="0.1" r="0.7">
+      <stop offset="0%" stop-color="#3ee7ff" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#3ee7ff" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)" />
+  <rect width="1200" height="630" fill="url(#glow)" />
+  <g fill="none" stroke="#3ee7ff" opacity="0.25">
+    <circle cx="200" cy="120" r="80" />
+    <circle cx="1000" cy="500" r="100" />
+  </g>
+  <text x="80" y="300" fill="#e7efe9" font-size="54" font-family="Space Grotesk, Arial, sans-serif">
+    Lost in the Woods Digital
+  </text>
+  <text x="80" y="360" fill="#a6b5ad" font-size="24" font-family="Inter, Arial, sans-serif">
+    Story Mode Beta - Step Into the Forest
+  </text>
+</svg>

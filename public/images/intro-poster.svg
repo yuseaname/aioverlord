@@ -1,0 +1,16 @@
+<svg width="1280" height="720" viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0a0f0b" />
+      <stop offset="100%" stop-color="#0f1912" />
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bg)" />
+  <rect x="120" y="140" width="1040" height="440" rx="32" fill="#111c15" stroke="#3ee7ff" stroke-opacity="0.2" />
+  <text x="200" y="340" fill="#e7efe9" font-size="40" font-family="Space Grotesk, Arial, sans-serif">
+    Story Mode Intro - Coming Alive
+  </text>
+  <text x="200" y="400" fill="#a6b5ad" font-size="22" font-family="Inter, Arial, sans-serif">
+    Replace this poster with the beta intro video later.
+  </text>
+</svg>

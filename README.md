@@ -1,36 +1,47 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Lost in the Woods Digital — Story Mode Beta
 
-## Getting Started
+Premium, story-first Next.js site for a game-like learning experience. Built with Next.js App Router, TypeScript, and Tailwind CSS.
 
-First, run the development server:
+## Setup
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `npm run dev` — start the dev server
+- `npm run build` — build for production
+- `npm run start` — run the production server
+- `npm run lint` — lint
+- `npm run format` — format with Prettier
 
-## Learn More
+## Content Editing
 
-To learn more about Next.js, take a look at the following resources:
+- Blog posts live in `content/blog/*.mdx`.
+- Each post requires frontmatter: `title`, `description`, `date`, `tags`, `category`, `coverImage`.
+- Update suggested posts in `src/lib/paths.ts`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Progress System (Local Storage)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Local progress is stored under `litwd.progress.v1` using helper functions in `src/lib/progress.ts`.
 
-## Deploy on Vercel
+## Where to Add Real AI Later
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Live AI should be added behind feature flags or dedicated routes. A good place to wire server-side calls later is:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `src/app/tools` for workshop tools
+- `src/app/ai-overlord` for narrative trials
+
+Keep beta-safe behavior by default and avoid calling external AI APIs in Story Mode.
+
+## AdSense-Safe Ad Placement Guidelines
+
+- Never place ads near primary CTAs or form submissions.
+- Keep ads outside Story Mode chapters and choice moments.
+- Use clearly labeled ad slots only.
+
+Placeholder comments are already included in key pages; no ad code is wired yet.
